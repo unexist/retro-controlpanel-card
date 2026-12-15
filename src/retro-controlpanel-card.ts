@@ -29,7 +29,7 @@ import { scaleStyle } from "./controls/scale-style.js";
 import "./editor.js";
 
 /** What a table's cells can be. */
-const CELL_TYPES = new Set(["seven_segment", "vu_meter", "gauge", "flip_switch", "button"]);
+const CELL_TYPES = new Set(["seven_segment", "vu_meter", "gauge", "flip_switch", "button", "crt"]);
 const KNOWN_TYPES = new Set([...CELL_TYPES, "group", "table"]);
 
 /** Recursive entity validation - groups carry their own entities array. */

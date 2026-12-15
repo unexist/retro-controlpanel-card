@@ -167,6 +167,12 @@ export interface ButtonConfig extends BaseControlConfig {
   text?: string;
 }
 
+export interface CrtConfig extends BaseControlConfig {
+  type: "crt";
+  /** Numeric attribute to display instead of the state (e.g. for weather/climate). */
+  attribute?: string;
+}
+
 /**
  * A nested cluster of controls inside a row. Sits in the parent's flex layout
  * as one inline-flex unit, but holds its own `entities[]` (which may include
@@ -209,7 +215,8 @@ export type TableCellOptions = Partial<
     CellSettings<VuMeterConfig> &
     CellSettings<GaugeConfig> &
     CellSettings<FlipSwitchConfig> &
-    CellSettings<ButtonConfig>
+    CellSettings<ButtonConfig> &
+    CellSettings<CrtConfig>
 > & {
   /**
    * A different control type for the cells of this column or row, or for
@@ -269,7 +276,8 @@ export type ControlConfig =
   | FlipSwitchConfig
   | ButtonConfig
   | GroupConfig
-  | TableConfig;
+  | TableConfig
+  | CrtConfig;
 
 export type ControlType = ControlConfig["type"];
 

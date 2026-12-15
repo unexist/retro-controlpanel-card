@@ -44,6 +44,7 @@ const TYPE_OPTIONS = [
   { value: "gauge",         label: "Gauge" },
   { value: "group",         label: "Group" },
   { value: "table",         label: "Table" },
+  { value: "crt",           label: "CRT" },
 ];
 
 /** What a table's cells can be: every control that shows one entity. */
@@ -378,6 +379,15 @@ const SCHEMAS_BY_TYPE: Record<ControlType, FormSchema> = {
     SCALE_FIELD,
     { name: "equal_columns", selector: { boolean: {} } },
   ],
+  crt: [
+    ...COMMON_ENTITY_FIELDS,
+    {
+      type: "crt",
+      name: "",
+      schema: [ ],
+    },
+    ...ACTION_FIELDS,
+  ],
 };
 
 /** Which layer of a table a settings form edits; a row's settings win over its columns'. */
@@ -521,6 +531,7 @@ const VALID_KEYS_BY_TYPE: Record<ControlType, ReadonlySet<string>> = {
     "type", "group_style", "label", "label_style", "scale", "fill_width", "entities", "width", "height",
   ]),
   table: new Set(["type", "cell_type", "scale", "equal_columns", "columns", "rows"]),
+  crt: new Set(["attribute"]),
 };
 
 // ---- editor element -------------------------------------------------------

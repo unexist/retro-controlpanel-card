@@ -25,6 +25,7 @@ const CELL_DEFAULTS: Record<TableCellType, TableCellOptions> = {
   gauge: {},
   flip_switch: {},
   button: {},
+  crt: {},
 };
 
 /** A header, label or group name as text; YAML hands over 1 for an unquoted 01. */

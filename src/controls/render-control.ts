@@ -6,6 +6,7 @@ import "./retro-vu-meter.js";
 import "./retro-gauge.js";
 import "./retro-flip-switch.js";
 import "./retro-button.js";
+import "./retro-crt.js";
 
 /**
  * The element for a single-entity control, used by panel rows, groups and
@@ -53,5 +54,12 @@ export function renderEntityControl(
         .config=${cfg}
         .labelStyle=${labelStyle}
       ></retro-button>`;
+    case "crt":
+      return html`<retro-crt
+          ?compact=${compact}
+          .hass=${hass}
+          .config=${cfg}
+          .labelStyle=${labelStyle}
+      ></retro-crt>`;
   }
 }
