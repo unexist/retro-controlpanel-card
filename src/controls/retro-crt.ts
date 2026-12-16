@@ -16,16 +16,17 @@ export class RetroCrt extends RetroControlBase {
       display: inline-block;
       max-width: 100%;
     }
-    
+
     #switch + .switch-label {
       background: #444;
       background-image: radial-gradient(circle at left top, rgb(36.6666666667%, 36.6666666667%, 36.6666666667%), rgb(16.6666666667%, 16.6666666667%, 16.6666666667%));
       box-shadow: -0.1rem -0.1rem 0 rgb(36.6666666667%, 36.6666666667%, 36.6666666667%), 0.1rem 0.1rem 0 rgb(16.6666666667%, 16.6666666667%, 16.6666666667%), 0 0 0 0.2rem #111111, 0.1rem 0.1rem 0 0.2rem #444;
     }
+    
     #switch + .switch-label:after {
       background: #003300;
     }
-    
+
     #switch:checked + .switch-label,
     #switch:active + .switch-label {
       box-shadow: -0.1rem -0.1rem 0 rgb(16.6666666667%, 16.6666666667%, 16.6666666667%), 0.1rem 0.1rem 0 rgb(36.6666666667%, 36.6666666667%, 36.6666666667%), 0 0 0 0.2rem #111111, 0.1rem 0.1rem 0 0.2rem #444;
@@ -35,17 +36,19 @@ export class RetroCrt extends RetroControlBase {
       background: #66ff66;
       box-shadow: 0 0 1.2rem 0 lime;
     }
-    
+
     .scanlines {
       position: relative;
       overflow: hidden;
     }
+    
     .scanlines:before, .scanlines:after {
       display: block;
       pointer-events: none;
       content: "";
       position: absolute;
     }
+    
     .scanlines:before {
       position: absolute;
       top: 0;
@@ -55,6 +58,7 @@ export class RetroCrt extends RetroControlBase {
       z-index: 2147483649;
       opacity: 0.75;
     }
+    
     .scanlines:after {
       position: absolute;
       top: 0;
@@ -63,45 +67,52 @@ export class RetroCrt extends RetroControlBase {
       left: 0;
       z-index: 2147483648;
     }
-    
+
     #switch ~ .screen {
       background: #111;
     }
+    
     #switch ~ .screen.scanlines:before, #switch ~ .screen.scanlines:after {
       animation: none;
     }
+    
     #switch ~ .screen > .contents {
       animation: crt-power-off 0.55s forwards ease-in-out;
     }
-    
+
     #switch:checked ~ .screen.scanlines:before {
       background: rgba(0, 0, 0, 0.25);
       animation: scan-moving 6s linear infinite;
     }
+    
     #switch:checked ~ .screen.scanlines:after {
       background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.25) 51%);
       background-size: 100% 0.4rem;
       animation: scan-crt 1s steps(60) infinite;
     }
+    
     #switch:checked ~ .screen > .contents {
       animation: crt-power-on 4s forwards linear;
     }
-    
+
     @keyframes scan-moving {
       0% {
         transform: translate3d(0, 100vh, 0);
       }
     }
+    
     @keyframes scan-crt {
       0% {
         background-position: 0 50%;
       }
     }
+    
     @keyframes blink {
       to {
         visibility: hidden;
       }
     }
+    
     @keyframes crt-power-on {
       0% {
         transform: scale(1, 0.8) translate3d(0, 0, 0);
@@ -128,6 +139,7 @@ export class RetroCrt extends RetroControlBase {
         opacity: 1;
       }
     }
+    
     @keyframes crt-power-off {
       0% {
         transform: scale(1, 1.3) translate3d(0, 0, 0);
@@ -143,10 +155,11 @@ export class RetroCrt extends RetroControlBase {
         filter: brightness(50);
       }
     }
+    
     html {
       font-size: 62.5%;
     }
-    
+
     body {
       margin: 0;
       padding: 2rem;
@@ -157,7 +170,7 @@ export class RetroCrt extends RetroControlBase {
       font-weight: normal;
       text-shadow: 0 0 0.08em white, -0.08em 0 0.08em aqua, 0.08em 0 0.08em fuchsia;
     }
-    
+
     .container {
       display: flex;
       flex-direction: column-reverse;
@@ -165,7 +178,7 @@ export class RetroCrt extends RetroControlBase {
       max-width: 80rem;
       margin: 0 auto;
     }
-    
+
     .screen {
       position: relative;
       padding-top: 75%;
@@ -176,6 +189,7 @@ export class RetroCrt extends RetroControlBase {
       clip-path: url(#crtPath);
       text-transform: uppercase;
     }
+    
     .screen .contents {
       position: absolute;
       top: 0;
@@ -185,32 +199,6 @@ export class RetroCrt extends RetroControlBase {
       padding: 4rem;
       background-color: #333;
       box-sizing: border-box;
-    }
-    .screen h1 {
-      margin: 0;
-      font-size: 1em;
-      font-weight: normal;
-    }
-    .screen h1 span {
-      animation: blink 1s steps(5, start) infinite;
-    }
-    .screen a {
-      color: #fff;
-      text-decoration: none;
-    }
-    .screen nav ul {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-    .screen nav ul li:before {
-      content: "- ";
-    }
-    .screen nav ul li:hover:after {
-      content: ">";
-    }
-    .screen footer {
-      padding-top: 1em;
     }
     @media (min-width: 30rem) {
       .screen .contents {
@@ -230,11 +218,11 @@ export class RetroCrt extends RetroControlBase {
         padding-top: 4em;
       }
     }
-    
+
     #switch {
       display: none;
     }
-    
+
     .switch-label {
       align-self: flex-end;
       position: relative;
