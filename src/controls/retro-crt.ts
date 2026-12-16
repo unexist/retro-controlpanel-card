@@ -22,9 +22,20 @@ export class RetroCrt extends RetroControlBase {
       background-image: radial-gradient(circle at left top, rgb(36.6666666667%, 36.6666666667%, 36.6666666667%), rgb(16.6666666667%, 16.6666666667%, 16.6666666667%));
       box-shadow: -0.1rem -0.1rem 0 rgb(36.6666666667%, 36.6666666667%, 36.6666666667%), 0.1rem 0.1rem 0 rgb(16.6666666667%, 16.6666666667%, 16.6666666667%), 0 0 0 0.2rem #111111, 0.1rem 0.1rem 0 0.2rem #444;
     }
-    
+
     #switch + .switch-label:after {
-      background: #003300;
+      background:
+        radial-gradient(
+          circle at 32% 28%,
+          color-mix(in srgb, var(--ind-color, var(--retro-primary)), white 25%) 0%,
+          var(--ind-color, var(--retro-primary)) 55%,
+          color-mix(in srgb, var(--ind-color, var(--retro-primary)), black 45%) 100%);
+          filter: brightness(0.35) saturate(0.85);
+          box-shadow:
+            inset 0 0.05em 0.1em rgba(0, 0, 0, 0.4),
+            inset 0 -0.04em 0.06em rgba(255, 255, 255, 0.2),
+            0 0.05em 0.1em rgba(0, 0, 0, 0.5);
+          transition: filter 120ms ease-out, box-shadow 120ms ease-out;
     }
 
     #switch:checked + .switch-label,
@@ -33,22 +44,26 @@ export class RetroCrt extends RetroControlBase {
     }
     #switch:checked + .switch-label:after,
     #switch:active + .switch-label:after {
-      background: #66ff66;
-      box-shadow: 0 0 1.2rem 0 lime;
+      filter: brightness(1.05) saturate(1);
+      box-shadow:
+        inset 0 0.05em 0.1em rgba(0, 0, 0, 0.25),
+        inset 0 -0.04em 0.06em rgba(255, 255, 255, 0.35),
+        0 0 0.4em var(--ind-color, var(--retro-primary)),
+        0 0 1em var(--ind-soft, var(--retro-primary-dim));
     }
 
     .scanlines {
       position: relative;
       overflow: hidden;
     }
-    
+
     .scanlines:before, .scanlines:after {
       display: block;
       pointer-events: none;
       content: "";
       position: absolute;
     }
-    
+
     .scanlines:before {
       position: absolute;
       top: 0;
@@ -58,7 +73,7 @@ export class RetroCrt extends RetroControlBase {
       z-index: 2147483649;
       opacity: 0.75;
     }
-    
+
     .scanlines:after {
       position: absolute;
       top: 0;
@@ -71,11 +86,11 @@ export class RetroCrt extends RetroControlBase {
     #switch ~ .screen {
       background: #111;
     }
-    
+
     #switch ~ .screen.scanlines:before, #switch ~ .screen.scanlines:after {
       animation: none;
     }
-    
+
     #switch ~ .screen > .contents {
       animation: crt-power-off 0.55s forwards ease-in-out;
     }
@@ -84,13 +99,13 @@ export class RetroCrt extends RetroControlBase {
       background: rgba(0, 0, 0, 0.25);
       animation: scan-moving 6s linear infinite;
     }
-    
+
     #switch:checked ~ .screen.scanlines:after {
       background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.25) 51%);
       background-size: 100% 0.4rem;
       animation: scan-crt 1s steps(60) infinite;
     }
-    
+
     #switch:checked ~ .screen > .contents {
       animation: crt-power-on 4s forwards linear;
     }
@@ -100,19 +115,19 @@ export class RetroCrt extends RetroControlBase {
         transform: translate3d(0, 100vh, 0);
       }
     }
-    
+
     @keyframes scan-crt {
       0% {
         background-position: 0 50%;
       }
     }
-    
+
     @keyframes blink {
       to {
         visibility: hidden;
       }
     }
-    
+
     @keyframes crt-power-on {
       0% {
         transform: scale(1, 0.8) translate3d(0, 0, 0);
@@ -139,7 +154,7 @@ export class RetroCrt extends RetroControlBase {
         opacity: 1;
       }
     }
-    
+
     @keyframes crt-power-off {
       0% {
         transform: scale(1, 1.3) translate3d(0, 0, 0);
@@ -155,7 +170,7 @@ export class RetroCrt extends RetroControlBase {
         filter: brightness(50);
       }
     }
-    
+
     html {
       font-size: 62.5%;
     }
@@ -189,7 +204,7 @@ export class RetroCrt extends RetroControlBase {
       clip-path: url(#crtPath);
       text-transform: uppercase;
     }
-    
+
     .screen .contents {
       position: absolute;
       top: 0;
@@ -247,8 +262,8 @@ export class RetroCrt extends RetroControlBase {
       content: "";
       display: block;
       border-radius: 50%;
-      height: 0.5rem;
-      width: 0.5rem;
+      height: 0.7rem;
+      width: 0.7rem;
     }
     .switch-label span {
       position: absolute;
