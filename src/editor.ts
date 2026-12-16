@@ -521,6 +521,10 @@ const VALID_KEYS_BY_TYPE: Record<ControlType, ReadonlySet<string>> = {
     "show_scale", "scale_divisions", "show_value", "value_size", "value_color",
     "attribute", "indicator",
   ]),
+  crt: new Set([
+      ...COMMON_KEYS,
+      "attribute", "indicator"
+  ]),
   gauge: new Set([
     ...COMMON_KEYS,
     "min", "max", "unit", "major_ticks", "minor_ticks",
@@ -531,7 +535,6 @@ const VALID_KEYS_BY_TYPE: Record<ControlType, ReadonlySet<string>> = {
     "type", "group_style", "label", "label_style", "scale", "fill_width", "entities", "width", "height",
   ]),
   table: new Set(["type", "cell_type", "scale", "equal_columns", "columns", "rows"]),
-  crt: new Set(["attribute"]),
 };
 
 // ---- editor element -------------------------------------------------------
