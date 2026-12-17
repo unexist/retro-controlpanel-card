@@ -275,10 +275,12 @@ export class RetroCrt extends RetroControlBase {
   `;
 
   render() {
-    const s = this.stateObj;
-    if (!s) return null;
+    //const s = this.stateObj;
+    //if (!s) return null;
 
-    const src = this.config.attribute ? s.attributes?.[this.config.attribute] : s.state;
+    //const src = this.config.attribute ? s.attributes?.[this.config.attribute] : s.state;
+
+    console.dir(this.stateObj);
 
     return html`
         <div style="width: ${this.config.width}; height: ${this.config.height}; overflow: hidden;">
@@ -286,7 +288,13 @@ export class RetroCrt extends RetroControlBase {
                 <input type="checkbox" id="switch" checked>
                 <label for="switch" class="switch-label"></label>
                 <div class="screen scanlines">
-                    <div class="contents" style="background-image: url(${src}); background-size: cover"></div>
+                    <ha-camera-stream
+                        .hass=${this.hass}
+                        .stateObj=${this.stateObj}
+                        .muted=true
+                        data-audio-muted=true
+                        style="display: block; position: absolute; top: 0; height: 100%"
+                    ></ha-camera-stream>
                 </div>
             </div>
 
