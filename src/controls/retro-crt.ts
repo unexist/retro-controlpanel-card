@@ -42,6 +42,7 @@ export class RetroCrt extends RetroControlBase {
     #switch:active + .switch-label {
       box-shadow: -0.1rem -0.1rem 0 rgb(16.6666666667%, 16.6666666667%, 16.6666666667%), 0.1rem 0.1rem 0 rgb(36.6666666667%, 36.6666666667%, 36.6666666667%), 0 0 0 0.2rem #111111, 0.1rem 0.1rem 0 0.2rem #444;
     }
+
     #switch:checked + .switch-label:after,
     #switch:active + .switch-label:after {
       filter: brightness(1.05) saturate(1);
@@ -180,10 +181,6 @@ export class RetroCrt extends RetroControlBase {
       padding: 2rem;
       background: #000;
       color: #fff;
-      font-size: 2.4rem;
-      font-family: "VT323", "Courier New", monospace;
-      font-weight: normal;
-      text-shadow: 0 0 0.08em white, -0.08em 0 0.08em aqua, 0.08em 0 0.08em fuchsia;
     }
 
     .container {
@@ -215,6 +212,7 @@ export class RetroCrt extends RetroControlBase {
       background-color: #333;
       box-sizing: border-box;
     }
+
     @media (min-width: 30rem) {
       .screen .contents {
         padding: 5rem;
@@ -224,6 +222,7 @@ export class RetroCrt extends RetroControlBase {
         padding-top: 2em;
       }
     }
+
     @media (min-width: 45rem) {
       .screen .contents {
         padding: 6rem;
@@ -254,6 +253,7 @@ export class RetroCrt extends RetroControlBase {
       color: #444;
       cursor: pointer;
     }
+
     .switch-label:after {
       position: absolute;
       top: 50%;
@@ -265,6 +265,7 @@ export class RetroCrt extends RetroControlBase {
       height: 0.7rem;
       width: 0.7rem;
     }
+
     .switch-label span {
       position: absolute;
       top: 5rem;
@@ -275,13 +276,6 @@ export class RetroCrt extends RetroControlBase {
   `;
 
   render() {
-    //const s = this.stateObj;
-    //if (!s) return null;
-
-    //const src = this.config.attribute ? s.attributes?.[this.config.attribute] : s.state;
-
-    console.dir(this.stateObj);
-
     return html`
         <div style="width: ${this.config.width}; height: ${this.config.height}; overflow: hidden;">
             <div class="container">
@@ -291,17 +285,18 @@ export class RetroCrt extends RetroControlBase {
                     <ha-camera-stream
                         .hass=${this.hass}
                         .stateObj=${this.stateObj}
-                        .muted=true
-                        data-audio-muted=true
+                        .muted=${true}
+                        .controls=${false}
+                        muted
                         style="display: block; position: absolute; top: 0; height: 100%"
                     ></ha-camera-stream>
                 </div>
             </div>
 
             <svg height="0" width="0" viewBox="0 0 93.88 76.19">
-            <clipPath id="crtPath" clipPathUnits="objectBoundingBox" transform="scale(0.01065 0.01312)">
-                <path d="M47.78.5c11.65,0,38,.92,41.81,4,3.59,3,3.79,22.28,3.79,34.19,0,11.67-.08,27.79-3.53,31.24S60.3,75.69,47.78,75.69c-11.2,0-39.89-1.16-44-5.27S.57,52.42.57,38.73.31,8.56,4,4.88,34.77.5,47.78.5Z" />
-            </clipPath>
+                <clipPath id="crtPath" clipPathUnits="objectBoundingBox" transform="scale(0.01065 0.01312)">
+                    <path d="M47.78.5c11.65,0,38,.92,41.81,4,3.59,3,3.79,22.28,3.79,34.19,0,11.67-.08,27.79-3.53,31.24S60.3,75.69,47.78,75.69c-11.2,0-39.89-1.16-44-5.27S.57,52.42.57,38.73.31,8.56,4,4.88,34.77.5,47.78.5Z" />
+                </clipPath>
             </svg>
         </div>
     `;
