@@ -169,8 +169,6 @@ export interface ButtonConfig extends BaseControlConfig {
 
 export interface CrtConfig extends BaseControlConfig {
   type: "crt";
-  /** Numeric attribute to display instead of the state (e.g. for weather/climate). */
-  attribute?: string;
 }
 
 /**

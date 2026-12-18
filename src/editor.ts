@@ -523,7 +523,6 @@ const VALID_KEYS_BY_TYPE: Record<ControlType, ReadonlySet<string>> = {
   ]),
   crt: new Set([
       ...COMMON_KEYS,
-      "attribute", "indicator"
   ]),
   gauge: new Set([
     ...COMMON_KEYS,
